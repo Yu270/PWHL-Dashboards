@@ -300,8 +300,12 @@ def process_skaters(id_saison: int, nom_saison: str) -> pd.DataFrame:
             df.loc[i,"height"] = df.loc[i,"height"].replace("”","")
             delim = df.loc[i,"height"].find("'")
             df.loc[i,"feet"] = int(df.loc[i,"height"][:delim])
+            delim2 = df.loc[i,"height"].find("'",delim+1)
             if len(df.loc[i,"height"])>delim+1:
-                df.loc[i,"inches"] = int(df.loc[i,"height"][delim+1:])
+                if delim2>delim:
+                    df.loc[i,"inches"] = int(df.loc[i,"height"][delim+1:delim2])
+                else:
+                    df.loc[i,"inches"] = int(df.loc[i,"height"][delim+1:])
             else:
                 df.loc[i,"inches"] = 0
             df.loc[i,"height_cm"] = (12*df.loc[i,"feet"]+df.loc[i,"inches"])*2.54
