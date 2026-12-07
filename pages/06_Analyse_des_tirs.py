@@ -283,7 +283,8 @@ with st.sidebar:
         id_saison = seasons[seasons.season_name==saison].index.to_list()[0]
         teams = get_teams(id_saison,saison)
         standings = get_standings_advanced_df(id_saison,saison)
-        teams = pd.merge(teams,standings[["team_id","games_played","shots","goals_for","shots_blocked","shots_against","goals_against"]],how="left",left_index=True,right_on="team_id")
+        standings.set_index("team_id",inplace=True)
+        teams = pd.merge(teams,standings[["games_played","shots","goals_for","shots_blocked","shots_against","goals_against"]],how="left",left_index=True,right_index=True)
         teams["saves"] = np.maximum(0,teams.shots_against-teams.goals_against)
         equipe = st.selectbox("Équipe",options=teams.sort_values("name").name.to_list(),placeholder="Choisissez une équipe")
         id_equipe = teams[teams.name==equipe].index.to_list()[0]
