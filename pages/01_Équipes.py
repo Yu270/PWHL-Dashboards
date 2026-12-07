@@ -181,12 +181,12 @@ if go:
 with st.container():
     st.header("Classement")
     if go:
-        classement = standings[["team_id","games_played","reg_wins","non_reg_wins","non_reg_losses","reg_losses","wins_pct","points"]].reset_index()
+        classement = standings[["team_id","games_played","reg_wins","non_reg_wins","non_reg_losses","reg_losses","goals_diff","points"]].reset_index()
         classement["Équipe"] = ""
         for i in classement.index:
             classement.loc[i,"Équipe"] = teams.loc[classement.loc[i,"team_id"],"name"]
-        classement.rename(columns={"rank": "Rang", "games_played": "PJ", "reg_wins": "V", "non_reg_wins": "VP", "non_reg_losses": "DP", "reg_losses": "D", "wins_pct": "%", "points": "PTS"},inplace=True)
-        st.dataframe(classement.set_index("Rang")[["Équipe","PJ","PTS","V","VP","DP","D","%"]])
+        classement.rename(columns={"rank": "Rang", "games_played": "PJ", "reg_wins": "V", "non_reg_wins": "VP", "non_reg_losses": "DP", "reg_losses": "D", "goals_diff": "diff", "points": "PTS"},inplace=True)
+        st.dataframe(classement.set_index("Rang")[["Équipe","PJ","PTS","V","VP","DP","D","diff"]],height="content")
         fig, ax = plt.subplots()
         for col in point_diff_all.columns:
             ax.plot(point_diff_all[col],label=col)
