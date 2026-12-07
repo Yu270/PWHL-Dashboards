@@ -67,7 +67,7 @@ def show_visuals(base_df: pd.DataFrame, column: str, name: str, ascending: bool,
                     product_card(f"{reste.loc[idx,"Nom"]} ({reste.loc[idx,"Position"]})",description=reste.loc[idx,"Équipe"],price=f"{round(reste.loc[idx,name],rounding)}%",product_image=reste.loc[idx,"player_image"],picture_position="left",enable_animation=False,key="0_"+column+"_"+str(base_df.shape[0]))
                 else:
                     product_card(f"{reste.loc[idx,"Nom"]} ({reste.loc[idx,"Position"]})",description=reste.loc[idx,"Équipe"],price=round(reste.loc[idx,name],rounding),product_image=reste.loc[idx,"player_image"],picture_position="left",enable_animation=False,key="0_"+column+"_"+str(base_df.shape[0]))
-    else:
+    elif new_df.shape[0]>0:
         cols = st.columns(new_df.shape[0])
         for i,col in enumerate(cols):
             with col:
